@@ -27,7 +27,7 @@ export const experience = [
   {
     role: 'AI Engineering',
     company: 'Paklogics',
-    date: 'Mar 2026 - Present',
+    date: 'Mar 2026 - Sep 2026',
     desc: 'Building production-ready AI systems, including retrieval pipelines, agent-based experiences, and FastAPI services that connect intelligent features to real product workflows.'
   },
   {
