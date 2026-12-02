@@ -5,12 +5,14 @@ import Footer from '../components/Footer';
 
 const Home = () => {
   return (
-    <main>
-      <Hero />
-      <Resume />
-      <Projects />
+    <>
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Resume />
+        <Projects />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 };
 

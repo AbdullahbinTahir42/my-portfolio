@@ -35,6 +35,12 @@ body {
   overflow-x: hidden;
 }
 
+#skills,
+#experience,
+#projects {
+  scroll-margin-top: 6rem;
+}
+
 /* Subtle architectural dot grid */
 .tech-grid {
   background-size: 32px 32px;

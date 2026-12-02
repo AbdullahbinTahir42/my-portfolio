@@ -32,8 +32,8 @@ export default {
         content: {
           primary: '#F3F4F6',
           secondary: '#9CA3AF',
-          muted: '#6B7280',
-          faint: '#4B5563'
+          muted: '#8792A3',
+          faint: '#758092'
         },
         border: {
           subtle: 'rgba(255, 255, 255, 0.07)',

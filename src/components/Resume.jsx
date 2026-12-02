@@ -1,6 +1,6 @@
 import { motion as Motion } from 'framer-motion';
 import { experience, education, skills } from '../data';
-import { Briefcase, GraduationCap, Cpu, Layers, Server, Code, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Briefcase, GraduationCap, Cpu, Layers, Server, Code, Sparkles } from 'lucide-react';
 
 // Domain categorization mapping the 9 actual skills from data.js
 const SKILL_DOMAINS = [
@@ -32,25 +32,16 @@ const SKILL_DOMAINS = [
 
 const Resume = () => {
   return (
-    <section id="experience" className="relative px-6 py-28 max-w-6xl mx-auto">
+    <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
       
       {/* ========================================================
           1. SKILLS SECTION: Structured Professional Domains
       ======================================================== */}
-      <div id="skills" className="mb-32">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 border-b border-border-subtle pb-6">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Technical Capabilities
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-content-primary">
-              Core Engineering Domains
-            </h2>
-          </div>
-          <p className="text-sm text-content-secondary max-w-md">
-            Production-focused technical proficiencies applied to building real-world AI software and resilient backends.
-          </p>
+      <section id="skills" tabIndex={-1} aria-labelledby="skills-heading" className="mb-16 sm:mb-24">
+        <div className="mb-8 border-b border-border-subtle pb-5">
+          <h2 id="skills-heading" className="font-display text-3xl font-bold tracking-tight text-content-primary sm:text-4xl">
+            Technical skills
+          </h2>
         </div>
 
         {/* 4 Structured Domain Cards */}
@@ -66,14 +57,14 @@ const Resume = () => {
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-2 border border-border-medium text-accent">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border-medium bg-surface-2 text-accent-light">
                     <domain.icon size={19} />
                   </div>
                   <div>
                     <h3 className="font-display font-semibold text-lg text-content-primary">
                       {domain.title}
                     </h3>
-                    <p className="text-xs text-content-muted mt-0.5">
+                    <p className="mt-1 text-sm leading-relaxed text-content-muted">
                       {domain.description}
                     </p>
                   </div>
@@ -99,7 +90,7 @@ const Resume = () => {
             </Motion.div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* ========================================================
           2. EXPERIENCE & EDUCATION: Editorial Career Timeline
@@ -107,13 +98,10 @@ const Resume = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         
         {/* Experience Timeline (7 Cols) */}
-        <div className="lg:col-span-7">
-          <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">
-            <Briefcase size={15} />
-            <span>Work History</span>
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-content-primary mb-8">
-            Professional Experience
+        <section id="experience" tabIndex={-1} aria-labelledby="experience-heading" className="lg:col-span-7">
+          <h2 id="experience-heading" className="mb-8 flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-content-primary">
+            <Briefcase size={22} className="shrink-0 text-accent-light" />
+            Experience
           </h2>
 
           <div className="relative pl-6 sm:pl-8 space-y-10 border-l border-border-medium">
@@ -140,25 +128,22 @@ const Resume = () => {
                   </span>
                 </div>
 
-                <div className="mt-1 flex items-center gap-2 text-sm font-medium text-accent">
+                <div className="mt-1 flex items-center gap-2 text-sm font-medium text-accent-light">
                   <span>{item.company}</span>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-content-secondary">
+                <p className="mt-3 leading-relaxed text-content-secondary">
                   {item.desc}
                 </p>
               </Motion.div>
             ))}
           </div>
-        </div>
+        </section>
 
         {/* Education & Academic Rigor (5 Cols) */}
-        <div className="lg:col-span-5">
-          <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-secondary-cyan font-semibold mb-2">
-            <GraduationCap size={15} />
-            <span>Academic Background</span>
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-content-primary mb-8">
+        <section aria-labelledby="education-heading" className="lg:col-span-5">
+          <h2 id="education-heading" className="mb-8 flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-content-primary">
+            <GraduationCap size={23} className="shrink-0 text-secondary-cyan" />
             Education
           </h2>
 
@@ -189,34 +174,18 @@ const Resume = () => {
                   </p>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-border-subtle bg-surface-1/70 p-4 text-xs text-content-secondary leading-relaxed">
-                  <p className="font-mono text-content-muted mb-1.5 uppercase tracking-wider text-[10px]">Specialized Curriculum</p>
-                  Foundations in Machine Learning, Deep Neural Networks, Natural Language Processing, Autonomous Systems, and Algorithmic Complexity.
-                </div>
+                <p className="mt-3 leading-relaxed text-content-secondary">
+                  Coursework in machine learning, deep neural networks, natural language processing, autonomous systems, and algorithmic complexity.
+                </p>
               </Motion.div>
             ))}
           </div>
 
-          {/* Quick Stat / Credibility Card */}
-          <div className="mt-10 rounded-2xl border border-border-subtle bg-gradient-to-br from-surface-1 to-surface-2 p-5 shadow-elevation-low">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-accent/10 border border-accent/20 text-accent">
-                <CheckCircle2 size={18} />
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-content-primary">Production-First Methodology</h4>
-                <p className="mt-1 text-xs text-content-secondary leading-relaxed">
-                  Bridging academic machine learning research with practical software engineering, containerized services, and user-facing interfaces.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        </section>
 
       </div>
 
-    </section>
+    </div>
   );
 };
 

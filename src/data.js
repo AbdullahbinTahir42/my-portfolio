@@ -7,6 +7,7 @@ export const personalDetails = {
   phone: '+923045972323',
   linkedin: 'https://www.linkedin.com/in/abdullahbintahirsuleman/',
   github: 'https://github.com/AbdullahbinTahir42',
+  huggingface: 'https://huggingface.co/abdullahtahir',
   portfolio: 'https://abdullahbintahir.vercel.app',
   about: 'I design and ship AI-powered products and reliable web experiences that turn complex ideas into practical, production-ready solutions. My work spans agentic systems, retrieval pipelines, APIs, and modern frontend interfaces built for real users.'
 };
@@ -28,7 +29,7 @@ export const experience = [
     role: 'AI Engineering',
     company: 'Paklogics',
     date: 'Mar 2026 - Sep 2026',
-    desc: 'Building production-ready AI systems, including retrieval pipelines, agent-based experiences, and FastAPI services that connect intelligent features to real product workflows.'
+    desc: 'Built retrieval pipelines, agent-based workflows, and FastAPI services for production AI applications.'
   },
   {
     role: 'ML Intern',
@@ -119,7 +120,7 @@ export const projects = [
   },
   {
     title: 'Resume Analyzer',
-    category: 'AI Project',
+    category: 'AI / Machine Learning',
     desc: 'Developed an NLP-driven workflow utilizing a Decision Tree Classifier and Tokenization to extract resume insights and support more structured hiring-fit analysis.',
     github: 'https://github.com/AbdullahbinTahir42/3rd-Semester-project',
     demo: null,

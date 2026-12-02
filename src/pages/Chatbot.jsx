@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Client } from '@gradio/client';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Send, Bot, User, ArrowLeft, Sparkles, RefreshCw, AlertCircle, CheckCircle2, CornerDownLeft } from 'lucide-react';
+import { Send, Bot, User, ArrowLeft, Sparkles, RefreshCw, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const SUGGESTED_QUESTIONS = [
@@ -16,16 +16,26 @@ const Chatbot = () => {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: "Hello! I'm Abdullah's AI Assistant. You can ask me about his background in AI engineering, agentic systems, full-stack projects, or technical skills."
+      text: 'Hi! What would you like to know about Abdullah’s projects, skills, or experience?'
     }
   ]);
 
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [client, setClient] = useState(null);
-  const [connectionStatus, setConnectionStatus] = useState('connecting'); // 'connecting' | 'ready' | 'error'
+  const [connectionStatus, setConnectionStatus] = useState('connecting');
 
   const scrollRef = useRef(null);
+  const connectionRef = useRef(null);
+
+  const getClient = useCallback(() => {
+    if (!connectionRef.current) {
+      connectionRef.current = Client.connect('abdullahtahir/My_Chatbot').catch((error) => {
+        connectionRef.current = null;
+        throw error;
+      });
+    }
+    return connectionRef.current;
+  }, []);
 
   // Connect to Hugging Face Space once
   useEffect(() => {
@@ -33,10 +43,8 @@ const Chatbot = () => {
 
     const connectToSpace = async () => {
       try {
-        setConnectionStatus('connecting');
-        const gradioClient = await Client.connect('abdullahtahir/My_Chatbot');
+        await getClient();
         if (mounted) {
-          setClient(gradioClient);
           setConnectionStatus('ready');
         }
       } catch (error) {
@@ -52,14 +60,14 @@ const Chatbot = () => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [getClient]);
 
   // Auto-scroll to latest message
   useEffect(() => {
-    scrollRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'end'
-    });
+    const conversation = scrollRef.current;
+    if (conversation && messages.length > 1) {
+      conversation.scrollTop = conversation.scrollHeight;
+    }
   }, [messages, loading]);
 
   // Send message
@@ -81,14 +89,7 @@ const Chatbot = () => {
     setLoading(true);
 
     try {
-      let activeClient = client;
-
-      // Lazy connect if client wasn't ready
-      if (!activeClient) {
-        activeClient = await Client.connect('abdullahtahir/My_Chatbot');
-        setClient(activeClient);
-        setConnectionStatus('ready');
-      }
+      const activeClient = await getClient();
 
       // Build history array in Gradio format: [[userMsg1, botMsg1], [userMsg2, botMsg2]]
       const history = [];
@@ -96,8 +97,8 @@ const Chatbot = () => {
       for (const msg of messages) {
         if (msg.role === 'user') {
           lastUserMsg = msg.text;
-        } else if (msg.role === 'bot' && lastUserMsg !== null) {
-          history.push([lastUserMsg, msg.text]);
+        } else if (lastUserMsg !== null) {
+          if (msg.role === 'bot') history.push([lastUserMsg, msg.text]);
           lastUserMsg = null;
         }
       }
@@ -111,7 +112,11 @@ const Chatbot = () => {
         ]
       );
 
-      const answer = result?.data?.[0] || "I couldn't generate a response at this time.";
+      const answer = result?.data?.[0];
+      if (typeof answer !== 'string' || !answer.trim()) {
+        throw new Error('The assistant returned an empty or unreadable reply.');
+      }
+      setConnectionStatus('ready');
 
       // Add bot response
       setMessages((prev) => [
@@ -123,11 +128,14 @@ const Chatbot = () => {
       ]);
     } catch (error) {
       console.error('Chatbot error:', error);
+      connectionRef.current = null;
+      setConnectionStatus('error');
+      setInput(userMsg);
       setMessages((prev) => [
         ...prev,
         {
-          role: 'bot',
-          text: 'The AI service is temporarily unavailable or warming up. Please try again in a moment.'
+          role: 'error',
+          text: 'The assistant couldn’t reply. Your question is still in the message box so you can send it again.'
         }
       ]);
     } finally {
@@ -141,42 +149,42 @@ const Chatbot = () => {
   };
 
   return (
-    <div className="mx-auto flex h-screen max-w-4xl flex-col overflow-hidden px-4 pb-4 pt-24">
+    <main id="main-content" tabIndex={-1} className="mx-auto flex h-dvh min-h-[26rem] max-w-4xl flex-col px-3 pb-3 pt-20 sm:px-6 sm:pb-6 sm:pt-24">
       
       {/* Top Header / Back Link & Status */}
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-content-secondary transition hover:text-content-primary"
+          className="inline-flex items-center gap-2 text-sm font-medium text-content-secondary transition hover:text-content-primary"
         >
           <ArrowLeft size={14} />
-          <span>Back to Portfolio</span>
+          <span>Back to portfolio</span>
         </Link>
 
         {/* Honest Connection Status Indicator */}
-        <div className="flex items-center gap-2 rounded-full border border-border-subtle bg-surface-1 px-3 py-1 text-xs font-mono">
+        <div role="status" className="flex items-center gap-2 rounded-full border border-border-subtle bg-surface-1 px-3 py-1 text-xs">
           {connectionStatus === 'ready' && !loading && (
             <>
               <span className="h-1.5 w-1.5 rounded-full bg-secondary-emerald" />
-              <span className="text-secondary-emerald font-medium">Model Ready</span>
+              <span className="text-secondary-emerald font-medium">Ready</span>
             </>
           )}
           {loading && (
             <>
-              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-ping" />
-              <span className="text-accent font-medium">Generating Response...</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-accent motion-safe:animate-pulse" />
+              <span className="text-accent-light font-medium">Generating reply…</span>
             </>
           )}
           {connectionStatus === 'connecting' && !loading && (
             <>
-              <RefreshCw size={11} className="animate-spin text-secondary-cyan" />
-              <span className="text-secondary-cyan">Connecting to HF Space...</span>
+              <RefreshCw size={11} className="text-secondary-cyan motion-safe:animate-spin" />
+              <span className="text-secondary-cyan">Connecting…</span>
             </>
           )}
           {connectionStatus === 'error' && !loading && (
             <>
               <AlertCircle size={12} className="text-amber-400" />
-              <span className="text-amber-400">Offline / Fallback Mode</span>
+              <span className="text-amber-400">Service unavailable</span>
             </>
           )}
         </div>
@@ -186,97 +194,99 @@ const Chatbot = () => {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface-1 shadow-elevation-high">
         
         {/* Chat Header Bar */}
-        <div className="flex items-center justify-between border-b border-border-subtle bg-surface-2/60 px-5 py-3.5">
+        <div className="border-b border-border-subtle bg-surface-2/60 px-4 py-3.5 sm:px-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 border border-accent/30 text-accent">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/15 text-accent-light">
               <Bot size={18} />
             </div>
             <div>
-              <h2 className="font-display text-sm font-semibold text-content-primary flex items-center gap-2">
-                Abdullah's AI Portfolio Assistant
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-1 border border-border-subtle text-content-muted">RAG</span>
-              </h2>
-              <p className="text-[11px] text-content-muted">
-                Powered by LangChain & Hugging Face Spaces
+              <h1 className="font-display text-lg font-semibold text-content-primary">AI Portfolio Assistant</h1>
+              <p className="text-sm text-content-muted">
+                Ask about Abdullah’s work and experience.
               </p>
             </div>
           </div>
         </div>
 
         {/* Message Stream */}
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6 tech-grid">
-          {messages.map((msg, idx) => (
-            <div
-              key={idx}
-              className={`flex gap-3 ${
-                msg.role === 'user' ? 'justify-end' : 'justify-start'
-              }`}
-            >
-              {/* Bot Icon */}
-              {msg.role === 'bot' && (
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-2 border border-border-medium text-accent">
-                  <Bot size={15} />
-                </div>
-              )}
-
-              {/* Message Bubble */}
+        <div ref={scrollRef} className="tech-grid min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:p-6">
+          <div role="log" aria-label="Conversation" className="space-y-4">
+            {messages.map((msg, idx) => (
               <div
-                className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-4 text-sm leading-relaxed ${
-                  msg.role === 'user'
-                    ? 'bg-accent text-white shadow-elevation-low'
-                    : 'border border-border-subtle bg-surface-2/90 text-content-primary shadow-elevation-low'
+                key={idx}
+                className={`flex gap-2 sm:gap-3 ${
+                  msg.role === 'user' ? 'justify-end' : 'justify-start'
                 }`}
               >
-                {msg.role === 'bot' ? (
-                  <div className="prose prose-invert prose-sm max-w-none">
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={{
-                        h1: ({ children }) => <h1 className="mb-2 mt-3 text-base font-bold text-white">{children}</h1>,
-                        h2: ({ children }) => <h2 className="mb-2 mt-3 text-sm font-bold text-white">{children}</h2>,
-                        h3: ({ children }) => <h3 className="mb-1 mt-2 text-xs font-semibold text-white">{children}</h3>,
-                        p: ({ children }) => <p className="mb-2.5 last:mb-0 text-content-primary">{children}</p>,
-                        ul: ({ children }) => <ul className="mb-2.5 ml-4 list-disc space-y-1">{children}</ul>,
-                        ol: ({ children }) => <ol className="mb-2.5 ml-4 list-decimal space-y-1">{children}</ol>,
-                        li: ({ children }) => <li className="pl-1 text-content-secondary">{children}</li>,
-                        strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
-                        a: ({ children, href }) => (
-                          <a
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-accent-light underline underline-offset-2 hover:text-white"
-                          >
-                            {children}
-                          </a>
-                        ),
-                        code: ({ children }) => (
-                          <code className="rounded bg-bg-dark border border-border-subtle px-1.5 py-0.5 font-mono text-xs text-accent-light">
-                            {children}
-                          </code>
-                        )
-                      }}
-                    >
-                      {msg.text}
-                    </ReactMarkdown>
+                {/* Bot Icon */}
+                {msg.role !== 'user' && (
+                  <div aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border-medium bg-surface-2 text-accent-light sm:size-8">
+                    <Bot size={15} />
                   </div>
-                ) : (
-                  <p className="whitespace-pre-wrap">{msg.text}</p>
+                )}
+
+                {/* Message Bubble */}
+                <div
+                  className={`min-w-0 max-w-[85%] rounded-2xl p-3 text-sm leading-relaxed [overflow-wrap:anywhere] sm:max-w-[78%] sm:p-4 sm:text-base ${
+                    msg.role === 'user'
+                      ? 'bg-accent-hover text-white shadow-elevation-low'
+                      : 'border border-border-subtle bg-surface-2/90 text-content-primary shadow-elevation-low'
+                  }`}
+                >
+                  <span className="sr-only">{msg.role === 'user' ? 'You' : 'Assistant'} </span>
+                  {msg.role === 'bot' ? (
+                    <div>
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
+                          h1: ({ children }) => <h2 className="mb-2 mt-3 text-base font-bold text-white">{children}</h2>,
+                          h2: ({ children }) => <h3 className="mb-2 mt-3 text-sm font-bold text-white">{children}</h3>,
+                          h3: ({ children }) => <h4 className="mb-1 mt-2 text-sm font-semibold text-white">{children}</h4>,
+                          pre: ({ children }) => <pre className="my-3 overflow-x-auto rounded-lg bg-bg-dark p-3">{children}</pre>,
+                          table: ({ children }) => <div className="my-3 overflow-x-auto"><table className="w-full text-left text-sm [&_td]:border [&_td]:border-border-medium [&_td]:p-2 [&_th]:border [&_th]:border-border-medium [&_th]:p-2">{children}</table></div>,
+                          p: ({ children }) => <p className="mb-2.5 last:mb-0 text-content-primary">{children}</p>,
+                          ul: ({ children }) => <ul className="mb-2.5 ml-4 list-disc space-y-1">{children}</ul>,
+                          ol: ({ children }) => <ol className="mb-2.5 ml-4 list-decimal space-y-1">{children}</ol>,
+                          li: ({ children }) => <li className="pl-1 text-content-secondary">{children}</li>,
+                          strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
+                          a: ({ children, href }) => (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-accent-light underline underline-offset-2 hover:text-white"
+                            >
+                              {children}
+                            </a>
+                          ),
+                          code: ({ children }) => (
+                            <code className="rounded bg-bg-dark border border-border-subtle px-1.5 py-0.5 font-mono text-xs text-accent-light">
+                              {children}
+                            </code>
+                          )
+                        }}
+                      >
+                        {msg.text}
+                      </ReactMarkdown>
+                    </div>
+                  ) : (
+                    <p className="whitespace-pre-wrap">{msg.text}</p>
+                  )}
+                </div>
+
+                {/* User Avatar */}
+                {msg.role === 'user' && (
+                  <div aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border-medium bg-surface-2 text-content-primary sm:size-8">
+                    <User size={15} />
+                  </div>
                 )}
               </div>
-
-              {/* User Avatar */}
-              {msg.role === 'user' && (
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-2 border border-border-medium text-content-primary">
-                  <User size={15} />
-                </div>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
 
           {/* Thinking / Loading Animation */}
           {loading && (
-            <div className="flex gap-3 justify-start items-center">
+            <div aria-hidden="true" className="flex gap-3 justify-start items-center">
               <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-surface-2 border border-border-medium text-accent">
                 <Bot size={15} />
               </div>
@@ -292,18 +302,18 @@ const Chatbot = () => {
           )}
 
           {/* Suggested Prompts when few messages */}
-          {messages.length <= 2 && !loading && (
+          {messages.length === 1 && !loading && (
             <div className="pt-4 border-t border-border-subtle">
               <p className="text-xs font-mono uppercase tracking-wider text-content-muted mb-2.5 flex items-center gap-1.5">
                 <Sparkles size={12} className="text-accent" />
                 <span>Suggested prompts</span>
               </p>
               <div className="flex flex-wrap gap-2">
-                {SUGGESTED_QUESTIONS.map((q, i) => (
+                  {SUGGESTED_QUESTIONS.map((q) => (
                   <button
-                    key={i}
+                    key={q}
                     onClick={() => sendMessage(q)}
-                    className="rounded-lg border border-border-medium bg-surface-2/80 px-3 py-1.5 text-xs text-content-secondary transition hover:border-accent hover:text-content-primary hover:bg-surface-elevated text-left"
+                    className="min-h-10 rounded-lg border border-border-medium bg-surface-2/80 px-3 py-2 text-left text-sm text-content-secondary transition hover:border-accent hover:bg-surface-elevated hover:text-content-primary"
                   >
                     {q}
                   </button>
@@ -312,7 +322,6 @@ const Chatbot = () => {
             </div>
           )}
 
-          <div ref={scrollRef} />
         </div>
 
         {/* Input Bar */}
@@ -322,29 +331,24 @@ const Chatbot = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about Abdullah's experience, AI projects, or tech stack..."
+              placeholder="Type a question…"
               disabled={loading}
-              aria-label="Chat input"
-              className="w-full rounded-xl border border-border-medium bg-surface-1 py-3.5 pl-4 pr-12 text-sm text-content-primary placeholder-content-muted outline-none transition focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
+              aria-label="Your question"
+              className="w-full rounded-xl border border-border-medium bg-surface-1 py-3.5 pl-4 pr-14 text-base text-content-primary placeholder-content-muted outline-none transition focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="absolute right-2 flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white transition hover:bg-accent-hover disabled:opacity-40 disabled:hover:bg-accent"
+              className="absolute right-1.5 flex size-10 items-center justify-center rounded-lg bg-accent-hover text-white transition hover:bg-accent-dark disabled:opacity-40 disabled:hover:bg-accent-hover"
             >
               <Send size={14} />
             </button>
           </form>
-          <div className="mt-2 text-center">
-            <p className="text-[10px] font-mono text-content-faint">
-              Direct connection to Hugging Face model • Responses generated via RAG architecture
-            </p>
-          </div>
         </div>
 
       </div>
-    </div>
+    </main>
   );
 };
 
