@@ -66,7 +66,7 @@ const Navbar = () => {
               Abdullah <span className="text-content-secondary font-medium">Tahir</span>
             </span>
             <span className="text-[10px] uppercase font-mono tracking-widest text-accent font-semibold -mt-0.5">
-              AI Engineer
+              Computer Vision & AI Engineer
             </span>
           </div>
         </Link>

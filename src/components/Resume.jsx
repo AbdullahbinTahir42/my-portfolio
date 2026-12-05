@@ -1,34 +1,6 @@
 import { motion as Motion } from 'framer-motion';
 import { experience, education, skills } from '../data';
-import { Briefcase, GraduationCap, Cpu, Layers, Server, Code, Sparkles } from 'lucide-react';
-
-// Domain categorization mapping the 9 actual skills from data.js
-const SKILL_DOMAINS = [
-  {
-    title: 'AI & Intelligent Systems',
-    description: 'Autonomous workflows, retrieval pipelines, and computer vision models',
-    icon: Cpu,
-    skills: ['Machine Learning', 'Computer Vision', 'Agentic AI']
-  },
-  {
-    title: 'Agentic Frameworks & LLMs',
-    description: 'Multi-agent orchestration, tool-use, and structured LLM reasoning',
-    icon: Sparkles,
-    skills: ['LangChain & CrewAI']
-  },
-  {
-    title: 'Backend Architecture',
-    description: 'High-throughput async APIs, microservices, and robust architectures',
-    icon: Server,
-    skills: ['Python', 'FastAPI', 'Django']
-  },
-  {
-    title: 'Data & Client Engineering',
-    description: 'Relational data modeling and responsive, modern client applications',
-    icon: Layers,
-    skills: ['SQL / PostgreSQL', 'React & Frontend']
-  }
-];
+import { Briefcase, GraduationCap } from 'lucide-react';
 
 const Resume = () => {
   return (
@@ -46,7 +18,7 @@ const Resume = () => {
 
         {/* 4 Structured Domain Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {SKILL_DOMAINS.map((domain, index) => (
+          {skills.map((domain, index) => (
             <Motion.div
               key={domain.title}
               initial={{ opacity: 0, y: 16 }}
@@ -73,19 +45,14 @@ const Resume = () => {
 
               {/* Skills matching this domain */}
               <div className="mt-5 flex flex-wrap gap-2 pt-4 border-t border-border-subtle">
-                {domain.skills.map((skillName) => {
-                  const skillData = skills.find((s) => s.name === skillName);
-                  const Icon = skillData?.icon || Code;
-                  return (
-                    <span
-                      key={skillName}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border-medium bg-surface-2 px-3 py-1.5 text-xs font-mono font-medium text-content-primary transition-colors group-hover:border-accent/30"
-                    >
-                      <Icon size={13} className="text-accent" />
-                      <span>{skillName}</span>
-                    </span>
-                  );
-                })}
+                {domain.items.map((skillName) => (
+                  <span
+                    key={skillName}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-medium bg-surface-2 px-3 py-1.5 text-xs font-mono font-medium text-content-primary transition-colors group-hover:border-accent/30"
+                  >
+                    {skillName}
+                  </span>
+                ))}
               </div>
             </Motion.div>
           ))}
@@ -175,7 +142,7 @@ const Resume = () => {
                 </div>
 
                 <p className="mt-3 leading-relaxed text-content-secondary">
-                  Coursework in machine learning, deep neural networks, natural language processing, autonomous systems, and algorithmic complexity.
+                  Coursework in Linear Algebra, Probability &amp; Statistics, Multivariable Calculus, Digital Image Processing, Machine Learning, and Deep Learning.
                 </p>
               </Motion.div>
             ))}

@@ -10,7 +10,7 @@ const Chatbot = lazy(() => import('./pages/Chatbot'));
 
 // Hugging Face Space URL for pre-warming cold starts
 const CHATBOT_SPACE_URL = 'https://abdullahtahir-my-chatbot.hf.space';
-const PORTFOLIO_TITLE = 'Abdullah Tahir — AI Engineer & Full-Stack Builder';
+const PORTFOLIO_TITLE = 'Abdullah Tahir — Computer Vision & Agentic AI Engineer';
 
 function RouteScroll() {
   const { pathname, hash, key } = useLocation();

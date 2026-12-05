@@ -7,8 +7,8 @@ const INITIAL_PROJECT_COUNT = 6;
 
 const CATEGORIES = [
   { id: 'all', label: 'All projects' },
-  { id: 'ai', label: 'AI & Agents', matches: /AI|LLM/ },
-  { id: 'ml', label: 'Computer Vision & ML', matches: /Vision|Machine Learning/ },
+  { id: 'ai', label: 'AI Agents', matches: /AI|LLM/ },
+  { id: 'ml', label: 'Computer Vision & ML', matches: /Vision|Machine Learning|Multimodal & RAG/ },
   { id: 'backend', label: 'APIs & Backend', matches: /API|Backend|IoT/ },
   { id: 'apps', label: 'Apps & Automation', matches: /Automation|React|IoT|Web App|Game Dev|C\+\+|Python/ }
 ].map(({ id, label, matches }) => ({
@@ -77,7 +77,7 @@ const Projects = () => {
           Projects
         </h2>
         <p className="mt-3 max-w-xl leading-relaxed text-content-secondary">
-          Explore my work across AI agents, computer vision, APIs, and web applications.
+          Explore my work across computer vision, AI agents, APIs, and web applications.
         </p>
       </div>
 

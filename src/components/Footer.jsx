@@ -92,7 +92,7 @@ const Footer = () => {
 
         {/* Bottom Bar: Copyright & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-content-faint">
-          <p>© {new Date().getFullYear()} {personalDetails.name}</p>
+          <p>© {personalDetails.name}</p>
           
           <button
             onClick={scrollToTop}

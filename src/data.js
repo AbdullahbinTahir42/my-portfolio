@@ -1,4 +1,4 @@
-import { Brain, Terminal, Cpu, Database, Server, Eye } from 'lucide-react';
+import { Cpu, Database, Server, Eye } from 'lucide-react';
 
 export const personalDetails = {
   name: 'Abdullah Tahir',
@@ -10,19 +10,34 @@ export const personalDetails = {
   huggingface: 'https://huggingface.co/abdullahtahir',
   portfolio: 'https://abdullahbintahir.vercel.app',
   about:
-    'I focus on computer vision, multimodal perception, and visual document understanding, turning deep learning research into reliable, real-world systems. Alongside medical imaging and OCR pipelines, I bring hands-on engineering experience across RAG architectures, multi-agent workflows, and scalable FastAPI/React applications.'
+    'I build computer vision systems for visual understanding, including fine-tuned deep learning models, medical imaging, and OCR. I also engineer agentic AI workflows, RAG pipelines, and the full-stack and backend services that bring them into production.'
 };
 
 export const skills = [
-  { name: 'Computer Vision', icon: Eye },
-  { name: 'Deep Learning & PyTorch', icon: Brain },
-  { name: 'OCR & Visual Grounding', icon: Eye },
-  { name: 'Machine Learning', icon: Brain },
-  { name: 'LangChain & CrewAI', icon: Cpu },
-  { name: 'Python', icon: Terminal },
-  { name: 'FastAPI & Django', icon: Server },
-  { name: 'SQL / PostgreSQL', icon: Database },
-  { name: 'React & Frontend', icon: Terminal }
+  {
+    title: 'Computer Vision & Deep Learning',
+    description: 'Visual understanding, deep learning, and fine-tuned vision models',
+    icon: Eye,
+    items: ['PyTorch', 'CNNs & Fine-Tuning', 'OCR & Document Vision', 'Visual Grounding', 'Medical Imaging']
+  },
+  {
+    title: 'Agentic AI & LLM Systems',
+    description: 'LLM orchestration, retrieval, tool use, and multimodal workflows',
+    icon: Cpu,
+    items: ['LangChain', 'LangGraph', 'CrewAI', 'RAG Pipelines', 'Tool-Using Agents', 'Voice/Multimodal Workflows']
+  },
+  {
+    title: 'Backend & API Engineering',
+    description: 'Reliable services, API design, and system integration',
+    icon: Server,
+    items: ['Python', 'FastAPI', 'Django', 'REST APIs', 'System Integration']
+  },
+  {
+    title: 'Data & Frontend Engineering',
+    description: 'Data workflows, relational storage, and modern web interfaces',
+    icon: Database,
+    items: ['SQL', 'PostgreSQL', 'NumPy & Pandas', 'React', 'Modern Web UI']
+  }
 ];
 
 export const experience = [
@@ -36,7 +51,7 @@ export const experience = [
     role: 'ML Intern',
     company: 'Developer Hub Corporation',
     date: 'Jul 2025 - Sep 2025',
-    desc: 'Engineered and evaluated Scikit-learn predictive models on real-world datasets across the end-to-end machine learning lifecycle.'
+    desc: 'Built and evaluated machine learning models on real-world datasets across the end-to-end ML workflow.'
   },
   {
     role: 'Backend Developer',
@@ -48,15 +63,15 @@ export const experience = [
 
 export const education = [
   {
-    degree: 'BS Artificial Intelligence (CGPA: 3.54/4.00)',
+    degree: 'BS Artificial Intelligence',
     school: 'National Textile University, Faisalabad',
-    date: 'Sep 2023 – Present'
+    date: '2023 – Present'
   }
 ];
 
 export const projects = [
   {
-    title: 'Breast Cancer Detection (Fine-Tuned ResNet50)',
+    title: 'Breast Cancer Detection (ResNet50)',
     category: 'Computer Vision',
     desc: 'Fine-tuned a pretrained ResNet50 model on the King Abdulaziz University mammography dataset for three-category classification, achieving 84.5% accuracy, 0.97 ROC-AUC, and 83.6% recall across 5-fold cross-validation.',
     github: 'https://github.com/AbdullahbinTahir42/Mammographic_using_ResNet50',
@@ -66,15 +81,15 @@ export const projects = [
   {
     title: 'Mathematics OCR & Exam Evaluation Platform',
     category: 'Computer Vision',
-    desc: 'Built a visual OCR pipeline for parsing mathematical notation and scanned exam papers alongside FastAPI services for structured exam-paper generation and automated evaluation.',
+    desc: 'Built a visual OCR pipeline for parsing mathematical notation and scanned exam sheets alongside FastAPI services for structured exam generation and automated evaluation.',
     github: null,
     demo: null,
     tech: ['OCR', 'Computer Vision', 'FastAPI', 'AI APIs']
   },
   {
-    title: 'RAGcraft: Evaluation-Driven Document QA',
-    category: 'Multimodal & RAG',
-    desc: 'Final Year Project (in progress; initial frontend live) designed to benchmark document question-answering setups using structured evidence and visual layout awareness.',
+    title: 'RAGcraft (Document QA & Layout Evaluation)',
+    category: 'Computer Vision & RAG',
+    desc: 'Built a document question-answering comparison platform with a live web interface, focused on structured evaluation and visual layout awareness in document understanding.',
     github: null,
     demo: 'https://auto-rag-fyp.vercel.app/',
     tech: ['Document AI', 'RAG', 'Evaluation', 'React']

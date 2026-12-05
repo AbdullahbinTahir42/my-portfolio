@@ -39,17 +39,6 @@ const Hero = () => {
 
         <div className="flex flex-col items-start text-left lg:col-span-7 lg:col-start-1 lg:row-start-1">
           
-          {/* Eyebrow / Availability Badge */}
-          <div
-
-
-
-            className="inline-flex items-center gap-2.5 rounded-full border border-border-medium bg-surface-1/90 px-3.5 py-1.5 text-xs text-content-secondary shadow-elevation-low"
-          >
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-secondary-emerald" />
-            <span className="font-medium text-content-primary">Open to AI and full-stack roles</span>
-          </div>
-
           {/* Main Statement / Headline */}
           <div
 
@@ -58,7 +47,7 @@ const Hero = () => {
             className="mt-6"
           >
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-content-primary leading-[1.1]">
-              Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-light to-secondary-cyan">agentic AI</span> and scalable software
+              Computer Vision <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-light to-secondary-cyan">&amp; Agentic AI Systems</span>
             </h1>
           </div>
 
@@ -70,7 +59,7 @@ const Hero = () => {
             className="mt-4 flex flex-col gap-1 font-mono text-sm text-content-secondary sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 sm:text-base"
           >
             <span className="text-content-primary font-semibold">{personalDetails.name}</span>
-            <span aria-hidden="true" className="hidden text-content-faint sm:inline">•</span>
+            <span aria-hidden="true" className="text-content-faint">•</span>
             <span className="text-accent-light">{personalDetails.role}</span>
           </div>
 
