@@ -1,53 +1,54 @@
-import { Brain, Terminal, Cpu, Database, Server } from 'lucide-react';
+import { Brain, Terminal, Cpu, Database, Server, Eye } from 'lucide-react';
 
 export const personalDetails = {
   name: 'Abdullah Tahir',
-  role: 'AI Engineer & Full-Stack Builder',
+  role: 'Computer Vision & AI Engineer',
   email: 'abdullahtahir4200@gmail.com',
   phone: '+923045972323',
   linkedin: 'https://www.linkedin.com/in/abdullahbintahirsuleman/',
   github: 'https://github.com/AbdullahbinTahir42',
   huggingface: 'https://huggingface.co/abdullahtahir',
   portfolio: 'https://abdullahbintahir.vercel.app',
-  about: 'I design and ship AI-powered products and reliable web experiences that turn complex ideas into practical, production-ready solutions. My work spans agentic systems, retrieval pipelines, APIs, and modern frontend interfaces built for real users.'
+  about:
+    'I focus on computer vision, multimodal perception, and visual document understanding, turning deep learning research into reliable, real-world systems. Alongside medical imaging and OCR pipelines, I bring hands-on engineering experience across RAG architectures, multi-agent workflows, and scalable FastAPI/React applications.'
 };
 
 export const skills = [
+  { name: 'Computer Vision', icon: Eye },
+  { name: 'Deep Learning & PyTorch', icon: Brain },
+  { name: 'OCR & Visual Grounding', icon: Eye },
   { name: 'Machine Learning', icon: Brain },
-  { name: 'Computer Vision', icon: Brain },
   { name: 'LangChain & CrewAI', icon: Cpu },
   { name: 'Python', icon: Terminal },
-  { name: 'FastAPI', icon: Server },
-  { name: 'Django', icon: Database },
+  { name: 'FastAPI & Django', icon: Server },
   { name: 'SQL / PostgreSQL', icon: Database },
-  { name: 'React & Frontend', icon: Terminal },
-  { name: 'Agentic AI', icon: Brain }
+  { name: 'React & Frontend', icon: Terminal }
 ];
 
 export const experience = [
   {
-    role: 'AI Engineering',
+    role: 'AI & ML Engineer',
     company: 'Paklogics',
     date: 'Mar 2026 - Sep 2026',
-    desc: 'Built retrieval pipelines, agent-based workflows, and FastAPI services for production AI applications.'
+    desc: 'Developed computer vision and model fine-tuning solutions, OCR document workflows, retrieval-augmented generation (RAG) pipelines, and FastAPI services for production AI systems.'
   },
   {
     role: 'ML Intern',
     company: 'Developer Hub Corporation',
     date: 'Jul 2025 - Sep 2025',
-    desc: 'Developed and evaluated machine learning prototypes on real datasets, helping turn experimentation into more reliable, reusable implementation patterns.'
+    desc: 'Engineered and evaluated Scikit-learn predictive models on real-world datasets across the end-to-end machine learning lifecycle.'
   },
   {
     role: 'Backend Developer',
     company: 'DK Recruitment',
     date: 'Feb 2025 – Aug 2025',
-    desc: 'Delivered scalable backend solutions with Django and FastAPI, supporting clean APIs and efficient application integrations.'
+    desc: 'Delivered scalable web backends and REST APIs using Django and FastAPI, supporting clean application integrations.'
   }
 ];
 
 export const education = [
   {
-    degree: 'BS Artificial Intelligence',
+    degree: 'BS Artificial Intelligence (CGPA: 3.54/4.00)',
     school: 'National Textile University, Faisalabad',
     date: 'Sep 2023 – Present'
   }
@@ -55,12 +56,44 @@ export const education = [
 
 export const projects = [
   {
+    title: 'Breast Cancer Detection (Fine-Tuned ResNet50)',
+    category: 'Computer Vision',
+    desc: 'Fine-tuned a pretrained ResNet50 model on the King Abdulaziz University mammography dataset for three-category classification, achieving 84.5% accuracy, 0.97 ROC-AUC, and 83.6% recall across 5-fold cross-validation.',
+    github: 'https://github.com/AbdullahbinTahir42/Mammographic_using_ResNet50',
+    demo: null,
+    tech: ['PyTorch', 'ResNet50', 'Medical Imaging', 'Computer Vision']
+  },
+  {
+    title: 'Mathematics OCR & Exam Evaluation Platform',
+    category: 'Computer Vision',
+    desc: 'Built a visual OCR pipeline for parsing mathematical notation and scanned exam papers alongside FastAPI services for structured exam-paper generation and automated evaluation.',
+    github: null,
+    demo: null,
+    tech: ['OCR', 'Computer Vision', 'FastAPI', 'AI APIs']
+  },
+  {
+    title: 'RAGcraft: Evaluation-Driven Document QA',
+    category: 'Multimodal & RAG',
+    desc: 'Final Year Project (in progress; initial frontend live) designed to benchmark document question-answering setups using structured evidence and visual layout awareness.',
+    github: null,
+    demo: 'https://auto-rag-fyp.vercel.app/',
+    tech: ['Document AI', 'RAG', 'Evaluation', 'React']
+  },
+  {
     title: 'Autonomous Voice AI Assistant',
     category: 'AI Project',
     desc: 'Engineered an autonomous voice AI assistant integrating local LLM inference, GPU-accelerated speech recognition (Whisper), neural TTS, and dynamic tools.',
     github: 'https://github.com/AbdullahbinTahir42/AIVoiceAutomationAgent',
     demo: null,
-    tech: ['LangGraph', 'FastAPI', 'Python']
+    tech: ['LangGraph', 'Whisper', 'FastAPI', 'Python']
+  },
+  {
+    title: 'Llama 3.1 Fine-Tuning',
+    category: 'AI / LLM',
+    desc: 'Fine-tuned a Llama 3.1 8B model using Unsloth for structured roadmap generation and published the model weights to Hugging Face.',
+    github: null,
+    demo: 'https://huggingface.co/abdullahtahir',
+    tech: ['Unsloth', 'LLaMA', 'Hugging Face']
   },
   {
     title: 'Autonomous AI Marketing Crew',
@@ -69,38 +102,6 @@ export const projects = [
     github: 'https://github.com/AbdullahbinTahir42/crew_ai/tree/master/markinting-crew',
     demo: null,
     tech: ['CrewAI', 'Python', 'AI Agents']
-  },
-  {
-    title: 'Breast Cancer Detection',
-    category: 'Computer Vision',
-    desc: 'Fine-tuned a ResNet50 model for mammogram-based breast cancer detection using the King Abdulaziz University dataset, achieving 84.5% accuracy.',
-    github: 'https://github.com/AbdullahbinTahir42/Mammographic_using_ResNet50',
-    demo: null,
-    tech: ['PyTorch', 'ResNet50', 'Computer Vision']
-  },
-  {
-    title: 'A/O Levels Exam Prep Platform',
-    category: 'AI / Backend',
-    desc: 'Built AI-powered APIs for structured exam-paper generation and automated evaluation; developed an OCR pipeline for mathematics papers.',
-    github: null,
-    demo: null,
-    tech: ['FastAPI', 'OCR', 'AI APIs']
-  },
-  {
-    title: 'Llama 3.1 Fine-Tuning',
-    category: 'AI / LLM',
-    desc: 'Fine-tuned a Llama 3.1 8B model using Unsloth for structured roadmap generation and published the model weights to Hugging Face.',
-    github: null,
-    demo: null,
-    tech: ['Unsloth', 'LLaMA', 'Hugging Face']
-  },
-  {
-    title: 'Prospect Automation',
-    category: 'Automation',
-    desc: 'Built an automation pipeline to identify target prospects and deliver personalized web pages at scale.',
-    github: null,
-    demo: null,
-    tech: ['Clay', 'n8n', 'Supabase']
   },
   {
     title: 'AI Portfolio Assistant',
@@ -121,10 +122,18 @@ export const projects = [
   {
     title: 'Resume Analyzer',
     category: 'AI / Machine Learning',
-    desc: 'Developed an NLP-driven workflow utilizing a Decision Tree Classifier and Tokenization to extract resume insights and support more structured hiring-fit analysis.',
+    desc: 'Developed an NLP-driven workflow utilizing a Decision Tree Classifier and tokenization to extract resume insights and support structured hiring-fit analysis.',
     github: 'https://github.com/AbdullahbinTahir42/3rd-Semester-project',
     demo: null,
-    tech: ['NLP', 'Python', 'ML']
+    tech: ['NLP', 'Python', 'Scikit-learn']
+  },
+  {
+    title: 'Prospect Automation',
+    category: 'Automation',
+    desc: 'Built an automation pipeline to identify target prospects and deliver personalized web pages at scale.',
+    github: null,
+    demo: null,
+    tech: ['Clay', 'n8n', 'Supabase']
   },
   {
     title: 'HR Job Portal API',
