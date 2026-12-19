@@ -10,21 +10,30 @@ export const personalDetails = {
   huggingface: 'https://huggingface.co/abdullahtahir',
   portfolio: 'https://abdullahbintahir.vercel.app',
   about:
-    'I build computer vision systems for visual understanding, including fine-tuned deep learning models, medical imaging, and OCR. I also engineer agentic AI workflows, RAG pipelines, and the full-stack and backend services that bring them into production.'
+    'I build computer vision systems with a focus on edge deployment, understanding how compressed vision models fail, and whether those failures can be anticipated, with robotics as a longer-term direction. I also engineer fine-tuned deep learning models, RAG pipelines, agentic AI workflows, and the FastAPI and full-stack services that bring them into production.'
 };
 
 export const skills = [
   {
-    title: 'Computer Vision & Deep Learning',
-    description: 'Visual understanding, deep learning, and fine-tuned vision models',
+    title: 'Computer Vision & Edge AI',
+    description: 'Object detection, model compression, failure analysis, and visual understanding',
     icon: Eye,
-    items: ['PyTorch', 'CNNs & Fine-Tuning', 'OCR & Document Vision', 'Visual Grounding', 'Medical Imaging']
+    items: [
+      'PyTorch',
+      'YOLO11 (Ultralytics)',
+      'ONNX & ONNX Runtime',
+      'pycocotools',
+      'OpenCV',
+      'Quantization & Failure Analysis',
+      'Medical Imaging',
+      'OCR Pipelines'
+    ]
   },
   {
     title: 'Agentic AI & LLM Systems',
-    description: 'LLM orchestration, retrieval, tool use, and multimodal workflows',
+    description: 'LLM orchestration, retrieval, fine-tuning, and multimodal workflows',
     icon: Cpu,
-    items: ['LangChain', 'LangGraph', 'CrewAI', 'RAG Pipelines', 'Tool-Using Agents', 'Voice/Multimodal Workflows']
+    items: ['LangChain', 'LangGraph', 'CrewAI', 'RAG Pipelines', 'Unsloth (Llama 3.1)', 'Tool-Using Agents', 'Voice/Multimodal Workflows']
   },
   {
     title: 'Backend & API Engineering',
@@ -36,7 +45,7 @@ export const skills = [
     title: 'Data & Frontend Engineering',
     description: 'Data workflows, relational storage, and modern web interfaces',
     icon: Database,
-    items: ['SQL', 'PostgreSQL', 'NumPy & Pandas', 'React', 'Modern Web UI']
+    items: ['SQL', 'PostgreSQL', 'NumPy & Pandas', 'React', 'Next.js', 'Tailwind CSS']
   }
 ];
 
@@ -45,13 +54,13 @@ export const experience = [
     role: 'AI & ML Engineer',
     company: 'Paklogics',
     date: 'Mar 2026 - Sep 2026',
-    desc: 'Developed computer vision and model fine-tuning solutions, OCR document workflows, retrieval-augmented generation (RAG) pipelines, and FastAPI services for production AI systems.'
+    desc: 'Developed AI APIs for an A/O Levels exam-preparation platform (paper generation, automated evaluation, mathematics OCR, and exam chatbot), agentic AI systems, RAG pipelines, and data preparation for a supermarket security system.'
   },
   {
     role: 'ML Intern',
     company: 'Developer Hub Corporation',
     date: 'Jul 2025 - Sep 2025',
-    desc: 'Built and evaluated machine learning models on real-world datasets across the end-to-end ML workflow.'
+    desc: 'Built and evaluated machine learning models on real-world datasets using scikit-learn across the end-to-end ML workflow.'
   },
   {
     role: 'Backend Developer',
@@ -65,11 +74,19 @@ export const education = [
   {
     degree: 'BS Artificial Intelligence',
     school: 'National Textile University, Faisalabad',
-    date: '2023 – Present'
+    date: '2023 – Expected 2027'
   }
 ];
 
 export const projects = [
+  {
+    title: 'Edge Object Detection: Compression Benchmark & Failure Analysis',
+    category: 'Computer Vision',
+    desc: 'Fine-tuned YOLO11n on VisDrone aerial imagery, exported to ONNX, and benchmarked FP32 at 640px vs 416px on CPU (57.8 ms vs 19.2 ms median latency; mAP50-95 0.145 vs 0.091). Analysed uneven accuracy loss across object sizes—losing ~53% of small objects vs ~5% of large ones—and documented an INT8 quantization failure (mAP 0) as part of ongoing edge-AI failure analysis research.',
+    github: 'https://github.com/AbdullahbinTahir42/visdrone-edge-compression-failure-analysis',
+    demo: null,
+    tech: ['YOLO11n', 'PyTorch', 'ONNX Runtime', 'pycocotools', 'VisDrone']
+  },
   {
     title: 'Breast Cancer Detection (ResNet50)',
     category: 'Computer Vision',
@@ -81,39 +98,39 @@ export const projects = [
   {
     title: 'Mathematics OCR & Exam Evaluation Platform',
     category: 'Computer Vision',
-    desc: 'Built a visual OCR pipeline for parsing mathematical notation and scanned exam sheets alongside FastAPI services for structured exam generation and automated evaluation.',
-    github: null,
+    desc: 'Built a visual OCR pipeline for parsing mathematical notation and scanned exam sheets alongside FastAPI services for structured exam generation, automated evaluation, and an exam preparation chatbot.',
+    github: 'https://github.com/AbdullahbinTahir42/cambridge-ai-preparation-api',
     demo: null,
     tech: ['OCR', 'Computer Vision', 'FastAPI', 'AI APIs']
   },
   {
-    title: 'RAGcraft (Document QA & Layout Evaluation)',
-    category: 'Computer Vision & RAG',
-    desc: 'Built a document question-answering comparison platform with a live web interface, focused on structured evaluation and visual layout awareness in document understanding.',
+    title: 'RAGcraft (Final-Year Project)',
+    category: 'RAG & Evaluation',
+    desc: 'Evaluation-driven platform for benchmarking and comparing document QA pipeline configurations on organisational documents. Features versioned PDF/DOCX/TXT ingestion, frozen benchmark sets, MiniLM (ONNX Runtime) vs BM25 retrieval, and Hit Rate@5 evaluation. Live demo includes simulated previews for upcoming generation features.',
     github: null,
     demo: 'https://auto-rag-fyp.vercel.app/',
-    tech: ['Document AI', 'RAG', 'Evaluation', 'React']
+    tech: ['FastAPI', 'PostgreSQL', 'ONNX Runtime', 'BM25', 'React', 'TypeScript']
   },
   {
-    title: 'Autonomous Voice AI Assistant',
+    title: 'J.A.R.V.I.S Voice AI Assistant',
     category: 'AI Project',
-    desc: 'Engineered an autonomous voice AI assistant integrating local LLM inference, GPU-accelerated speech recognition (Whisper), neural TTS, and dynamic tools.',
+    desc: 'Autonomous voice AI assistant integrating local Mistral inference via Ollama, GPU-accelerated faster-whisper STT, edge-tts neural voice, Tavily web search, SQLite task memory, and a live web dashboard coordinated with LangGraph.',
     github: 'https://github.com/AbdullahbinTahir42/AIVoiceAutomationAgent',
     demo: null,
-    tech: ['LangGraph', 'Whisper', 'FastAPI', 'Python']
+    tech: ['LangGraph', 'faster-whisper', 'Ollama', 'FastAPI', 'SQLite']
   },
   {
     title: 'Llama 3.1 Fine-Tuning',
     category: 'AI / LLM',
     desc: 'Fine-tuned a Llama 3.1 8B model using Unsloth for structured roadmap generation and published the model weights to Hugging Face.',
-    github: null,
-    demo: 'https://huggingface.co/abdullahtahir',
-    tech: ['Unsloth', 'LLaMA', 'Hugging Face']
+    github: 'https://huggingface.co/abdullahtahir',
+    demo: null,
+    tech: ['Unsloth', 'Llama 3.1 8B', 'Hugging Face']
   },
   {
     title: 'Autonomous AI Marketing Crew',
     category: 'AI Project',
-    desc: 'Architected a multi-agent workflow that automates campaign planning, research, and execution steps with greater consistency and speed.',
+    desc: 'Architected a multi-agent workflow that researches topics, develops content strategies, drafts SEO-oriented posts, and automates campaign planning using CrewAI.',
     github: 'https://github.com/AbdullahbinTahir42/crew_ai/tree/master/markinting-crew',
     demo: null,
     tech: ['CrewAI', 'Python', 'AI Agents']
@@ -129,10 +146,10 @@ export const projects = [
   {
     title: 'AI News Analysis Tool',
     category: 'AI Project',
-    desc: 'Created a retrieval-first news analysis experience that helps users explore article collections and ask specific questions quickly.',
+    desc: 'Created a retrieval-first news analysis experience that helps users explore article collections via URLs and ask specific questions quickly.',
     github: 'https://github.com/AbdullahbinTahir42/EquityNewsSearchTool',
     demo: 'https://newsearchtool.streamlit.app/',
-    tech: ['Gemini', 'FAISS', 'Streamlit']
+    tech: ['Gemini', 'FAISS', 'Streamlit', 'RAG']
   },
   {
     title: 'Resume Analyzer',
@@ -143,6 +160,22 @@ export const projects = [
     tech: ['NLP', 'Python', 'Scikit-learn']
   },
   {
+    title: 'Heart Disease Prediction',
+    category: 'AI / Machine Learning',
+    desc: 'Built and compared Logistic Regression and Decision Tree classification models for medical heart disease prediction using scikit-learn.',
+    github: null,
+    demo: null,
+    tech: ['Python', 'Scikit-learn', 'Machine Learning']
+  },
+  {
+    title: 'Real Estate & Stock Prediction',
+    category: 'AI / Machine Learning',
+    desc: 'Developed regression-based predictive models for real estate value estimation and stock market forecasting.',
+    github: null,
+    demo: null,
+    tech: ['Python', 'Regression', 'Machine Learning']
+  },
+  {
     title: 'Prospect Automation',
     category: 'Automation',
     desc: 'Built an automation pipeline to identify target prospects and deliver personalized web pages at scale.',
@@ -151,15 +184,15 @@ export const projects = [
     tech: ['Clay', 'n8n', 'Supabase']
   },
   {
-    title: 'HR Job Portal API',
+    title: 'HR Job Portal API (Growvy)',
     category: 'API / FastAPI',
-    desc: 'Implemented a FastAPI backend for a remote job portal with secure endpoints and AI-assisted resume parsing capabilities.',
+    desc: 'Implemented a FastAPI backend for a remote job portal with secure JWT endpoints and AI-assisted resume parsing capabilities.',
     github: 'https://github.com/AbdullahbinTahir42/remote_job',
     demo: null,
     tech: ['FastAPI', 'Gemini API', 'JWT']
   },
   {
-    title: 'HR Job Portal Frontend',
+    title: 'HR Job Portal Frontend (Growvy)',
     category: 'React',
     desc: 'Designed a responsive React interface with Tailwind styling and authentication flows built for a smooth user journey.',
     github: 'https://github.com/AbdullahbinTahir42/frontend',
@@ -167,7 +200,7 @@ export const projects = [
     tech: ['React', 'Tailwind', 'Auth']
   },
   {
-    title: 'E-commerce Store API',
+    title: 'E-commerce Store API (Loja Store)',
     category: 'API / FastAPI',
     desc: 'Built a complete e-commerce backend with cart management, order handling, and reliable API structure for growth.',
     github: 'https://github.com/AbdullahbinTahir42/loja_backend',
@@ -175,7 +208,7 @@ export const projects = [
     tech: ['FastAPI', 'PostgreSQL', 'Stripe']
   },
   {
-    title: 'E-commerce Store Frontend',
+    title: 'E-commerce Store Frontend (Loja Store)',
     category: 'React',
     desc: 'Created a modern storefront experience with React and Redux, combining strong UX details with production-ready UI structure.',
     github: 'https://github.com/AbdullahbinTahir42/loja_frontend',
@@ -193,10 +226,18 @@ export const projects = [
   {
     title: 'IoT Monitoring System',
     category: 'IoT / Full-Stack',
-    desc: 'Built a hardware monitoring system connecting an ESP32 microcontroller to a FastAPI backend and Supabase database using MQTT.',
+    desc: 'Built a hardware monitoring system connecting an ESP32 microcontroller to a FastAPI backend and Supabase database using MQTT and Node-RED.',
     github: 'https://github.com/AbdullahbinTahir42/IOT_Project',
     demo: null,
-    tech: ['ESP32', 'MQTT', 'FastAPI']
+    tech: ['ESP32', 'MQTT', 'Node-RED', 'FastAPI', 'Supabase']
+  },
+  {
+    title: 'Automated Traffic Light System',
+    category: 'Embedded / C++',
+    desc: 'Rule-based Digital Logic Design project programmed in C++ using an LDR light sensor and motion sensor to dynamically adjust traffic light brightness based on ambient darkness and approaching objects.',
+    github: null,
+    demo: null,
+    tech: ['C++', 'LDR Sensor', 'Motion Sensor', 'Embedded']
   },
   {
     title: 'Online Study App',
